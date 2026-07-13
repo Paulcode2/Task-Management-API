@@ -1,11 +1,15 @@
 const mongoose = require("mongoose");
 
-const connectionString =
-  "mongodb+srv://levy:Levites19...@kenkeputa.pukkvqk.mongodb.net/store";
+// const connectionString =
+//   process.env.MONGO_URI ||
+//   process.env.MONGO_URL ||
+//   "mongodb://127.0.0.1:27017/task-manager";
 
-mongoose
-  .connect(connectionString)
-  .then(() => console.log("COnnected to the DB"))
-  .catch((err) => {
-    console.log(err);
+const connectDB = (url) => {
+  return mongoose.connect(url, {
+    serverSelectionTimeoutMS: 10000,
+    family: 4,
   });
+};
+
+module.exports = connectDB;
