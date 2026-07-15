@@ -27,5 +27,6 @@ const start = async () => {
     console.error(error.message);
   }
 };
-
+// console.log(process.env.MONGO_URI);
+// console.log("URI loaded:", process.env.MONGO_URI ? "yes" : "NO - undefined");
 start();
