@@ -1,23 +1,26 @@
+require("dotenv").config({ override: true });
 const connectDB = require("./db/connect");
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const tasks = require("./routes/tasks");
-require("dotenv").config();
+const notFound = require("./middleware/NotFound");
+const errorHandlerMiddleware = require("./middleware/error-handler");
 
+// Middleware
 app.use(express.static("./public"));
 app.use(express.json());
 
 // routes
 app.use("/api/v1/tasks", tasks);
-
+app.use(notFound);
+app.use(errorHandlerMiddleware);
 const PORT = 8000;
 
 const start = async () => {
   try {
     await connectDB(process.env.MONGO_URI);
     console.log("Connected to database:", mongoose.connection.name);
-    console.log("Host:", mongoose.connection.host);
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
